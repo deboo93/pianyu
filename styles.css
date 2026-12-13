@@ -1,0 +1,247 @@
+/* ===== 片语 · 全局 ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f7f2e9;          /* 米白纸感 */
+  --card: #fffdf8;
+  --ink: #3a3a3a;
+  --muted: #8a8278;
+  --brand: #b3542f;       /* 邮戳砖红 */
+  --brand-dark: #8f3f22;
+  --green: #2f6e5e;       /* 墨绿 */
+  --line: #e6ddcf;
+}
+
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", "微软雅黑", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ===== 顶部栏 ===== */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 28px;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.logo { font-size: 20px; font-weight: 700; color: var(--brand); }
+.nav { display: flex; gap: 6px; }
+.nav-btn {
+  border: none;
+  background: transparent;
+  padding: 8px 14px;
+  font-size: 15px;
+  cursor: pointer;
+  border-radius: 8px;
+  color: var(--ink);
+}
+.nav-btn:hover { background: #f1eadd; }
+.nav-btn.active { background: var(--brand); color: #fff; }
+.userbox { margin-left: auto; font-size: 14px; color: var(--muted); }
+.userbox b { color: var(--brand); font-size: 16px; }
+
+/* ===== 布局 ===== */
+#app { max-width: 900px; margin: 0 auto; padding: 28px 20px 80px; }
+.view[hidden] { display: none; }
+
+/* ===== 首页 hero ===== */
+.hero { text-align: center; padding: 40px 0 20px; }
+.hero h1 { font-size: 30px; letter-spacing: 1px; }
+.hero .sub { color: var(--muted); margin: 8px 0 24px; }
+.hint { color: var(--muted); font-size: 13px; margin-top: 12px; }
+
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 11px 20px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform .06s ease, box-shadow .06s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--brand); color: #fff; }
+.btn-primary:hover { background: var(--brand-dark); box-shadow: 0 4px 14px rgba(179,84,47,.28); }
+.btn-big { font-size: 18px; padding: 15px 34px; }
+.btn-ghost { background: #efe7d8; color: var(--ink); }
+.btn-ghost:hover { background: #e7dcc8; }
+
+/* ===== 面板 ===== */
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px;
+  margin-top: 20px;
+}
+.panel h2 { font-size: 18px; margin-bottom: 14px; }
+.panel h3 { font-size: 15px; margin: 18px 0 8px; color: var(--brand); }
+.sub { color: var(--muted); font-size: 14px; }
+.count { color: var(--brand); }
+.empty { color: var(--muted); font-size: 14px; }
+
+/* ===== 待寄 / 已寄 列表 ===== */
+.pending-list, .mini-list { display: flex; flex-direction: column; gap: 10px; }
+.mini-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px; border: 1px solid var(--line); border-radius: 10px;
+  font-size: 14px;
+}
+.mini-item .city-chip {
+  background: var(--green); color: #fff;
+  border-radius: 20px; padding: 2px 10px; font-size: 13px;
+}
+.mini-item .muted { color: var(--muted); margin-left: auto; font-size: 13px; }
+
+/* ===== 寄出：收件人盒子 ===== */
+.match-card {
+  background: #fbf5ea; border: 1px dashed var(--brand);
+  border-radius: 12px; padding: 18px; margin: 12px 0;
+}
+.match-card .id {
+  display: inline-block; background: var(--brand); color: #fff;
+  border-radius: 6px; padding: 3px 10px; font-size: 14px;
+  font-family: monospace; letter-spacing: 1px; margin-bottom: 10px;
+}
+.match-card .addr { font-size: 15px; }
+.match-card .addr b { color: var(--brand); }
+.match-card .intro { color: var(--muted); font-size: 13px; margin-top: 6px; }
+
+/* ===== 明信片模板选择 ===== */
+.card-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.card-option {
+  aspect-ratio: 3/2; border-radius: 10px; cursor: pointer;
+  position: relative; color: #fff; padding: 12px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  border: 3px solid transparent; transition: border .1s;
+}
+.card-option .emoji { font-size: 26px; }
+.card-option .name { font-size: 13px; font-weight: 600; }
+.card-option.selected { border-color: var(--brand); }
+
+textarea {
+  width: 100%; border: 1px solid var(--line); border-radius: 10px;
+  padding: 12px; font-size: 15px; font-family: inherit; resize: vertical;
+  background: #fff;
+}
+.form-tip { color: var(--muted); font-size: 13px; margin: -2px 0 8px; }
+
+/* ===== 诚意检测结果 ===== */
+.sincerity { margin-top: 16px; border-radius: 12px; padding: 16px; }
+.sincerity.checking { background: #f4efe4; border: 1px solid var(--line); }
+.checking-text { color: var(--muted); font-size: 14px; animation: pulse 1s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .4; } }
+.sincerity.good { background: #eef7f0; border: 1px solid #7bc88f; }
+.sincerity.warn { background: #fdf6e3; border: 1px solid #e6c15a; }
+.sincerity.bad  { background: #fdeeee; border: 1px solid #e08a8a; }
+.sincerity-head { display: flex; align-items: center; gap: 12px; }
+.sincerity .score { font-size: 30px; font-weight: 700; line-height: 1; }
+.sincerity.good .score { color: #2f8a4c; }
+.sincerity.warn .score { color: #c08a00; }
+.sincerity.bad  .score { color: #c0392b; }
+.sincerity .verdict { font-weight: 700; font-size: 16px; }
+.sincerity .advice { font-size: 14px; color: #666; margin-top: 8px; }
+.sincerity .detail { font-size: 13px; color: #555; margin-top: 4px; }
+
+/* ===== 照片上传 ===== */
+.photo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 10px 0; }
+.photo-slot label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.upload-box {
+  aspect-ratio: 3/2; border: 2px dashed var(--line); border-radius: 12px;
+  background: #fbf8f1; cursor: pointer; overflow: hidden;
+  display: flex; align-items: center; justify-content: center; position: relative;
+}
+.upload-box:hover { border-color: var(--brand); }
+.upload-box img { width: 100%; height: 100%; object-fit: cover; }
+.upload-placeholder { color: var(--muted); font-size: 14px; }
+.demo-switch { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); margin: 12px 0; cursor: pointer; }
+
+/* ===== 主题识别 ===== */
+.theme-result { margin-top: 12px; display: flex; align-items: center; gap: 8px; font-size: 14px; flex-wrap: wrap; }
+.theme-label { color: var(--muted); }
+.theme-tag { background: var(--green); color: #fff; border-radius: 20px; padding: 3px 12px; font-size: 14px; }
+.theme-edit { border: none; background: #efe7d8; color: var(--ink); border-radius: 6px; padding: 2px 10px; cursor: pointer; font-size: 12px; }
+.theme-picker { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.theme-chip { border-radius: 20px; padding: 4px 12px; font-size: 13px; background: #efe7d8; color: #6b6358; cursor: pointer; }
+.theme-chip.on { background: var(--green); color: #fff; }
+
+/* ===== 信用画像 ===== */
+.credit-panel { background: linear-gradient(135deg, #fdf9f0, #f7efe0); }
+.credit-grade { font-size: 13px; font-weight: 600; border-radius: 20px; padding: 2px 10px; margin-left: 8px; vertical-align: middle; }
+.credit-grade.excellent, .credit-grade.good { background: #e0f0e6; color: #2f8a4c; }
+.credit-grade.fair { background: #fdf0d8; color: #b8860b; }
+.credit-grade.poor { background: #fde3e3; color: #c0392b; }
+.credit-score-row { display: flex; align-items: center; gap: 28px; margin: 8px 0 14px; }
+.credit-big { display: flex; align-items: baseline; }
+.credit-num { font-size: 42px; font-weight: 700; color: var(--brand); line-height: 1; }
+.credit-unit { color: var(--muted); margin-left: 4px; }
+.credit-stats { display: flex; gap: 22px; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
+.credit-stats b { color: var(--ink); }
+.credit-bar { height: 8px; border-radius: 4px; background: #ece4d4; overflow: hidden; }
+.credit-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, #2f6e5e, #58a884); transition: width .4s ease; }
+.credit-hint { color: var(--muted); font-size: 12px; margin-top: 8px; }
+.credit-up { color: #2f8a4c; }
+.credit-down { color: #c0392b; }
+
+/* ===== 寄送状态 / 丢件预警 ===== */
+.sent-status { font-size: 12px; border-radius: 12px; padding: 2px 8px; white-space: nowrap; }
+.sent-status.transit { background: #e3efe8; color: #2f6e5e; }
+.sent-status.lost { background: #fde3e3; color: #c0392b; }
+.btn-mini { border: none; background: var(--brand); color: #fff; border-radius: 6px; padding: 3px 10px; cursor: pointer; font-size: 12px; }
+.btn-mini:hover { background: var(--brand-dark); }
+.btn-mini-top { margin-bottom: 10px; font-size: 13px; }
+
+/* ===== 片友撮合 ===== */
+.match-panel { border: 1px solid #7bc88f; background: #f2faf4; }
+.match-panel h3 { font-size: 16px; color: var(--green); margin-bottom: 8px; }
+.match-panel p { font-size: 15px; }
+.match-panel p b { color: var(--green); }
+.penpal-actions { display: flex; gap: 10px; margin-top: 12px; }
+
+/* ===== 收到：输入 ===== */
+.inline-form { display: flex; gap: 10px; margin: 14px 0; }
+.inline-form input {
+  flex: 1; border: 1px solid var(--line); border-radius: 10px;
+  padding: 11px 14px; font-size: 15px;
+}
+
+/* ===== 城市点亮 ===== */
+.city-map { display: flex; flex-wrap: wrap; gap: 8px; }
+.city-chip {
+  border-radius: 20px; padding: 5px 14px; font-size: 14px;
+  background: #efe7d8; color: #a79d8d;
+}
+.city-chip.lit { background: var(--green); color: #fff; }
+
+/* ===== 明信片墙 ===== */
+.wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+.postcard {
+  aspect-ratio: 3/2; border-radius: 12px; position: relative;
+  color: #fff; padding: 16px; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: space-between;
+  box-shadow: 0 6px 18px rgba(0,0,0,.10);
+}
+.postcard .pc-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.postcard .pc-city { font-weight: 700; font-size: 16px; }
+.postcard .pc-text { font-size: 14px; line-height: 1.5; margin-top: auto; }
+.postcard .pc-from { font-size: 12px; opacity: .85; margin-top: 6px; }
+.postcard .like {
+  border: none; background: rgba(255,255,255,.25); color: #fff;
+  border-radius: 20px; padding: 3px 10px; cursor: pointer; font-size: 13px;
+}
+.postcard .like.on { background: #fff; color: #e05555; }
+/* 邮票 */
+.stamp {
+  position: absolute; top: 10px; right: 10px;
+  width: 34px; height: 40px; background: #fff;
+  border: 2px dashed #d9cfbc; color: #a79d8d;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; border-radius: 3px;
+}

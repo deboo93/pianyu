@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>片语 · 明信片交换</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- 顶部栏 -->
+  <header class="topbar">
+    <div class="logo">📮 片语</div>
+    <nav class="nav">
+      <button class="nav-btn active" data-view="home">首页</button>
+      <button class="nav-btn" data-view="send">寄出</button>
+      <button class="nav-btn" data-view="receive">收到</button>
+      <button class="nav-btn" data-view="wall">明信片墙</button>
+    </nav>
+    <div class="userbox">👤 <span id="username">小鹿</span> · 额度 <b id="quota">8</b></div>
+  </header>
+
+  <main id="app">
+
+    <!-- 视图：首页 / 匹配 -->
+    <section class="view" id="view-home">
+      <div class="hero">
+        <h1>寄出一张，收到一份远方</h1>
+        <p class="sub">陌生人之间通过一张实体明信片，交换一段话、一座城。</p>
+        <button class="btn btn-primary btn-big" id="btn-request">🎴 要一个地址</button>
+        <p class="hint">系统会随机给你一位收片人 + 一个唯一登记码</p>
+      </div>
+
+      <div class="panel credit-panel">
+        <h2>我的信用画像 <span class="credit-grade" id="credit-grade">良好</span></h2>
+        <div class="credit-score-row">
+          <div class="credit-big">
+            <span class="credit-num" id="credit-score-val">80</span><span class="credit-unit">分</span>
+          </div>
+          <div class="credit-stats">
+            <div>通过质检 <b id="credit-passed">0</b> 张</div>
+            <div>违规 <b id="credit-violations">0</b> 次</div>
+            <div>额度上限 <b id="credit-cap">10</b> 张</div>
+          </div>
+        </div>
+        <div class="credit-bar"><div class="credit-fill" id="credit-fill" style="width:80%"></div></div>
+        <p class="credit-hint">信用越高，能同时寄出的片越多；空片 / 广告片会被扣信用。</p>
+      </div>
+
+      <div class="panel">
+        <h2>待寄出</h2>
+        <div id="pending-list" class="pending-list">
+          <p class="empty">还没有待寄出的片，点上面的按钮开始吧。</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>已寄出 <span class="count" id="sent-count">0</span></h2>
+        <button class="btn btn-ghost btn-mini-top" id="btn-advance-day">⏩ 模拟时间 +3 天</button>
+        <div id="sent-list" class="mini-list"></div>
+      </div>
+    </section>
+
+    <!-- 视图：寄出登记 -->
+    <section class="view" id="view-send" hidden>
+      <div class="panel">
+        <h2>寄出这张片</h2>
+        <div id="match-box">
+          <p class="empty">还没有匹配，先回首页「要一个地址」。</p>
+        </div>
+
+        <div class="form-block" id="send-form" hidden>
+          <h3>寄出前，给明信片拍两张照</h3>
+          <p class="form-tip">AI 只看这两张照片来把关，不会替你写任何东西。</p>
+
+          <div class="photo-grid">
+            <div class="photo-slot">
+              <label>① 正面（图案那面）</label>
+              <div class="upload-box" id="front-box">
+                <img id="front-preview" alt="正面预览" hidden>
+                <span class="upload-placeholder">📷 点击上传正面</span>
+              </div>
+              <input type="file" id="front-input" accept="image/*" hidden>
+            </div>
+            <div class="photo-slot">
+              <label>② 反面（写了寄语和地址那面）</label>
+              <div class="upload-box" id="back-box">
+                <img id="back-preview" alt="反面预览" hidden>
+                <span class="upload-placeholder">📷 点击上传反面</span>
+              </div>
+              <input type="file" id="back-input" accept="image/*" hidden>
+            </div>
+          </div>
+
+          <div class="theme-result" id="theme-result" hidden></div>
+          <div class="theme-picker" id="theme-picker" hidden></div>
+
+          <label class="demo-switch">
+            <input type="checkbox" id="is-ad"> 演示用：把这张片标为「广告片」
+          </label>
+
+          <button class="btn btn-primary" id="btn-confirm-send">📷 检验并寄出</button>
+          <div id="sincerity-result" class="sincerity" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 视图：收到登记 -->
+    <section class="view" id="view-receive" hidden>
+      <div class="panel">
+        <h2>收到一张片</h2>
+        <p class="sub">把片上的登记码填进来，就能确认收货、点亮那座城。</p>
+        <div class="inline-form">
+          <input type="text" id="receive-id" placeholder="例如 PY-20261208-001">
+          <button class="btn btn-primary" id="btn-receive-id">确认收到</button>
+        </div>
+        <p class="hint">演示用：点下面直接模拟收到一张片</p>
+        <button class="btn btn-ghost" id="btn-simulate">⚡ 模拟收到一张片</button>
+      </div>
+
+      <div class="panel match-panel" id="penpal-suggest" hidden>
+        <h3>🤝 AI 片友撮合</h3>
+        <p>你和 <b id="pm-name">—</b>（<span id="pm-city">—</span>）特别合拍，契合度 <b id="pm-match">0</b>。要不要设为固定笔友？</p>
+        <div class="penpal-actions">
+          <button class="btn btn-primary" id="btn-accept-penpal">设为固定笔友</button>
+          <button class="btn btn-ghost" id="btn-decline-penpal">暂不</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>收到的片 <span class="count" id="received-count">0</span></h2>
+        <div id="recent-received" class="mini-list"></div>
+      </div>
+
+      <div class="panel">
+        <h2>我的固定笔友 <span class="count" id="penpal-count">0</span></h2>
+        <div id="penpal-list" class="mini-list"></div>
+      </div>
+    </section>
+
+    <!-- 视图：明信片墙 -->
+    <section class="view" id="view-wall" hidden>
+      <div class="panel">
+        <h2>我点亮过的城市</h2>
+        <div id="city-map" class="city-map"></div>
+      </div>
+
+      <div class="panel">
+        <h2>我的明信片墙</h2>
+        <div id="wall" class="wall"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
